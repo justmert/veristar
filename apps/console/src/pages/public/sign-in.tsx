@@ -220,20 +220,20 @@ function SignedProof() {
         <BrandLink />
       </div>
       <div className="relative my-auto flex flex-col gap-8 pt-10 lg:gap-10 lg:pt-0">
-        <div className="flex flex-col gap-[0.3em] text-[clamp(2.75rem,5.4vw,5rem)]">
+        <div className="flex flex-col gap-3 text-h1 sm:text-display lg:gap-4 2xl:text-grade-lg">
           {ROWS.map((r) => (
             <div
               key={r.word}
-              className="grid grid-cols-[4.3em_minmax(0,1fr)_auto] items-end gap-x-[0.3em] max-sm:grid-cols-[4.3em_auto]"
+              className="grid grid-cols-[4.3em_minmax(0,1fr)_auto] items-baseline gap-x-4 lg:gap-x-5 max-sm:grid-cols-[4.3em_auto]"
             >
-              <span className={cn("leading-[0.76] font-bold tracking-[-0.05em]", r.tone)}>
+              <span className={cn("leading-none font-bold tracking-tighter", r.tone)}>
                 {r.word}
               </span>
-              <span aria-hidden className="flex h-[0.74em] items-end gap-[3px] max-sm:hidden">
+              <span aria-hidden className="flex h-[0.72em] items-end gap-0.5 max-sm:hidden">
                 {r.days.map((d, i) => (
                   <span
                     key={`${r.label}-${i}`}
-                    className={cn("min-w-0 flex-1 rounded-t-[2px]", r.bar)}
+                    className={cn("min-w-0 flex-1 rounded-t-bar", r.bar)}
                     style={{ height: `${d}%` }}
                   />
                 ))}
