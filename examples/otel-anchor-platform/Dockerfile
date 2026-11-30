@@ -2,7 +2,7 @@
 #   docker build -t anchor-platform-otel examples/otel-anchor-platform
 # base image pinned by tag and index digest, the agent jar by version and sha256.
 
-FROM stellar/anchor-platform:5.0.0@sha256:1189ace862c15da32236ad6d9f15c66117b42feb7c9fd08b1870555f6c39c821
+FROM stellar/anchor-platform:5.0.1@sha256:854f6ac27069a4b0139bd268b1c33dfdddfee96d8cf050bf0142524b863a152b
 # docs:start agent
 WORKDIR /otel
 ADD --chmod=444 --checksum=sha256:e43a270df53c6f423e0ab157be9c27ccc01d5dc3232e162fe54777573db2f149 \
