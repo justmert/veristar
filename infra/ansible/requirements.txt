@@ -8,4 +8,4 @@ ansible-lint==26.11.0
 yamllint==1.38.0
 # new-secrets.py hashes the nats passwords
 bcrypt==5.0.0
-pyyaml==6.0.3
+pyyaml==6.0.4
