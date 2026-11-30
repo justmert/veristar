@@ -282,7 +282,7 @@ services:
       --cluster.listen-address=0.0.0.0:9094, --cluster.advertise-address=172.30.17.32:9094, --cluster.peer=172.30.17.31:9094]
     volumes: ["${OBS}/conf/core-2/alertmanager:/etc/alertmanager:ro", "am2:/alertmanager"]
   grafana:
-    image: grafana/grafana:13.2.6@sha256:b21409d7951ddcfd63a4b49083e4ef2cc35bc1437d071813bf82bfb238b00bca
+    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
     restart: unless-stopped
     network_mode: "service:node-core-1"
     env_file: ["${OBS}/env/grafana.env"]
