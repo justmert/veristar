@@ -7,7 +7,7 @@
 # image ships go 1.27.3 with GOTOOLCHAIN=local, and the root module needs
 # 1.27.4. base images are pinned by tag and index digest (resolved 2026-11-12).
 
-FROM otel/opentelemetry-collector-builder:0.165.0@sha256:2c15b2e66f09577f897a0106a13a36c3040e4329396a04a8814c05513891fd7a AS ocb
+FROM otel/opentelemetry-collector-builder:0.166.0@sha256:5bd78768f9cfde290702e501a2a5ba815305e29052c84f67003b9fdbbbcdbde8 AS ocb
 
 FROM golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS build
 
