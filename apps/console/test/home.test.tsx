@@ -39,18 +39,14 @@ describe("projects home", () => {
   });
 });
 
-describe("projects home errors", () => {
-  it("says once that the numbers did not load and loads them again", async () => {
-    const calls = routeFetch((_m, url) =>
-      url.endsWith("/api/me")
-        ? { status: 200, body: f.meBody }
-        : { status: 500, body: f.errorBody("internal") },
-    );
+describe("projects home cards", () => {
+  it("draws every card from /api/me alone, with no numbers to wait for", async () => {
+    const calls = routeFetch(() => ({ status: 200, body: f.meBody }));
     const host = await render(<ProjectsPage />);
-    await waitFor(() => expect(host.textContent).toContain("Numbers did not load"));
-    const before = calls.length;
-    await click(byRole(host, "button", "Try again"));
-    await waitFor(() => expect(calls.length).toBeGreaterThan(before));
+    await waitFor(() => expect(host.querySelector("article[data-tenant]")).not.toBeNull());
+    expect(host.textContent).toContain(base.name);
+    expect(host.querySelector('[aria-busy="true"]')).toBeNull();
+    expect(calls.every((c) => c.url.endsWith("/api/me"))).toBe(true);
   });
 });
 

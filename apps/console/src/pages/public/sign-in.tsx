@@ -1,6 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { KeyRound, LoaderCircle, Lock, ShieldCheck, Wallet } from "lucide-react";
-import { Fragment, useState } from "react";
+import { cn } from "@veristar/brand/cn";
+import { Mark } from "@veristar/brand/mark";
+import { KeyRound, LoaderCircle, Wallet } from "lucide-react";
+import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { api, signInUrl } from "@/api/endpoints";
 import { GitHubMark } from "@/components/github-mark";
@@ -168,116 +170,86 @@ export function SignInPage() {
   );
 }
 
-// the left half: the promise and the product itself, a signed report file
-// with a stamp across it. an illustration of the file format, so it is
-// hidden from assistive technology except for its label
+// the left half: the three kinds of usage Veristar measures, each word with
+// its own daily bars, the way the project's video thumbnail draws them. an
+// illustration, so the bars are hidden from assistive technology
+const ROWS: { word: string; label: string; tone: string; bar: string; days: number[] }[] = [
+  {
+    word: "Visited.",
+    label: "Web",
+    tone: "text-fg",
+    bar: "bg-series-1",
+    days: [
+      45, 59, 63, 56, 45, 41, 45, 56, 68, 71, 66, 56, 52, 55, 66, 78, 81, 75, 66, 62, 66, 76, 88,
+      92, 86, 78, 74, 76, 88, 100,
+    ],
+  },
+  {
+    word: "Called.",
+    label: "API",
+    tone: "text-fg-2",
+    bar: "bg-series-3",
+    days: [
+      59, 66, 70, 70, 67, 61, 58, 58, 62, 69, 77, 80, 80, 77, 72, 70, 70, 74, 81, 87, 89, 89, 85,
+      81, 79, 79, 84, 90, 96, 100,
+    ],
+  },
+  {
+    word: "Settled.",
+    label: "On-chain",
+    tone: "text-fg-3",
+    bar: "bg-series-4",
+    days: [
+      90, 100, 96, 85, 83, 92, 98, 94, 83, 83, 92, 96, 92, 81, 83, 92, 96, 88, 79, 85, 94, 94, 85,
+      79, 83, 94, 90, 81, 77, 85,
+    ],
+  },
+];
+
 function SignedProof() {
-  const lines: [string, string, "s" | "n"][] = [
-    ["project", '"Lumen Pay"', "s"],
-    ["period", '"2026-10-01 to 2026-10-31"', "s"],
-    ["verified_visitors", "1284", "n"],
-    ["api_requests", "2410000", "n"],
-    ["onchain_operations", "12450", "n"],
-    ["integrity_grade", '"B"', "s"],
-  ];
   return (
     <aside
-      aria-label="What a signed report looks like"
+      aria-label="What Veristar measures"
       className="relative flex flex-col overflow-hidden bg-sunken px-4 pt-0 pb-10 border-r border-line-subtle sm:px-14 lg:w-[54%] lg:pb-12"
     >
-      <div className="flex h-16 items-center">
+      <Mark
+        aria-hidden
+        className="pointer-events-none absolute -right-[12%] top-1/2 size-[78%] max-w-180 -translate-y-1/2 text-fg opacity-[0.035]"
+      />
+      <div className="relative flex h-16 items-center">
         <BrandLink />
       </div>
-      <div className="my-auto flex flex-col gap-8 pt-10 lg:gap-9 lg:pt-0">
-        <p className="max-w-120 text-page leading-8 font-semibold lg:text-h1 lg:leading-9.5 tracking-tight text-fg">
-          Proof of real usage, signed and checkable
+      <div className="relative my-auto flex flex-col gap-8 pt-10 lg:gap-10 lg:pt-0">
+        <div className="flex flex-col gap-[0.3em] text-[clamp(2.75rem,5.4vw,5rem)]">
+          {ROWS.map((r) => (
+            <div
+              key={r.word}
+              className="grid grid-cols-[4.3em_minmax(0,1fr)_auto] items-end gap-x-[0.3em] max-sm:grid-cols-[4.3em_auto]"
+            >
+              <span className={cn("leading-[0.76] font-bold tracking-[-0.05em]", r.tone)}>
+                {r.word}
+              </span>
+              <span aria-hidden className="flex h-[0.74em] items-end gap-[3px] max-sm:hidden">
+                {r.days.map((d, i) => (
+                  <span
+                    key={`${r.label}-${i}`}
+                    className={cn("min-w-0 flex-1 rounded-t-[2px]", r.bar)}
+                    style={{ height: `${d}%` }}
+                  />
+                ))}
+              </span>
+              <span className="flex min-w-[4.75rem] items-center gap-1.5 self-center whitespace-nowrap text-small text-fg-2">
+                <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", r.bar)} />
+                {r.label}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className="max-w-120 text-body text-fg-2 lg:text-section lg:leading-7">
+          Web, API and on-chain usage of a Stellar project, in one report signed by Veristar and
+          verifiable anywhere.
         </p>
-        <figure
-          aria-hidden
-          className="relative w-full max-w-125 overflow-hidden rounded-xl border border-line bg-raised shadow-showcase"
-        >
-          <div className="flex items-center gap-2 px-3.5 py-2.5 font-mono text-axis text-fg-2 border-b border-line-subtle leading-5">
-            <Lock className="size-3" />
-            lumen-pay-2026-10.json
-          </div>
-          <div className="grid grid-cols-[28px_minmax(0,1fr)] pt-3.5 pb-4 font-mono text-small leading-5.25">
-            <span className="pr-3 text-right text-fg-3 select-none">1</span>
-            <span className="text-fg-3">{"{"}</span>
-            {lines.map(([k, v, kind], i) => (
-              <Fragment key={k}>
-                <span className="pr-3 text-right text-fg-3 select-none">{i + 2}</span>
-                <span className="truncate whitespace-pre">
-                  {"  "}
-                  <span className="text-fg-2">"{k}"</span>
-                  <span className="text-fg-3">: </span>
-                  <span className={kind === "s" ? "text-success" : "text-info"}>{v}</span>
-                  {i < lines.length - 1 ? <span className="text-fg-3">,</span> : null}
-                </span>
-              </Fragment>
-            ))}
-            <span className="pr-3 text-right text-fg-3 select-none">{lines.length + 2}</span>
-            <span className="text-fg-3">{"}"}</span>
-          </div>
-          <div className="flex items-center gap-2.5 px-4 py-3 text-small text-fg-2 border-t border-line-subtle">
-            <ShieldCheck className="size-4 text-success" />
-            <span>Signature valid</span>
-            <span className="ml-auto font-mono text-axis text-fg-3 leading-5">sig 3f9a51…c07e</span>
-          </div>
-          <Stamp />
-        </figure>
       </div>
     </aside>
-  );
-}
-
-function Stamp() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 160 160"
-      className="absolute -right-7 bottom-14.5 size-39 -rotate-12 text-success max-sm:hidden"
-    >
-      <defs>
-        <path id="stamp-arc" d="M22,80 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0" />
-      </defs>
-      <circle
-        cx="80"
-        cy="80"
-        r="74"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity=".55"
-        strokeWidth="2"
-      />
-      <circle
-        cx="80"
-        cy="80"
-        r="44"
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity=".45"
-        strokeWidth="1.5"
-      />
-      <text
-        fontSize="11.5"
-        fontWeight="600"
-        letterSpacing="3"
-        fill="currentColor"
-        fillOpacity=".75"
-      >
-        <textPath href="#stamp-arc">SIGNED BY VERISTAR AND CHECKABLE ANYWHERE</textPath>
-      </text>
-      <text
-        x="80"
-        y="88"
-        textAnchor="middle"
-        fontSize="26"
-        fontWeight="700"
-        fill="currentColor"
-        fillOpacity=".85"
-      >
-        B
-      </text>
-    </svg>
   );
 }
