@@ -16,6 +16,17 @@ here, before they take effect, as the processing terms require
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-11-30
+
+### Changed
+
+- The sign-in page's left half now shows what Veristar measures: Visited, Called and Settled, each with its daily bars for web, API and on-chain usage, in place of the signed report file.
+- Project cards on the projects page are drawn from the account alone: name, status, role, the next step and the page links. They show on the first paint and no longer wait on each project's 30-day numbers, which stay on the project overview.
+
+### Upgrade notes
+
+- Key-mode release and a rolling deploy as for 0.4.8. No migration, no NATS change; only the console image changes.
+
 ## [0.4.8] - 2026-11-20
 
 ### Fixed
@@ -1708,7 +1719,8 @@ How to check a file against its release:
   starts tracking on `umami.start()`, the server-issued proof of work, and a
   byte-identical rebuild of every committed release.
 
-[Unreleased]: https://github.com/justmert/veristar/compare/v0.4.8...HEAD
+[Unreleased]: https://github.com/justmert/veristar/compare/v0.4.9...HEAD
+[0.4.9]: https://github.com/justmert/veristar/compare/v0.4.8...v0.4.9
 [0.4.8]: https://github.com/justmert/veristar/compare/v0.4.7...v0.4.8
 [0.4.7]: https://github.com/justmert/veristar/compare/v0.4.6...v0.4.7
 [0.4.6]: https://github.com/justmert/veristar/compare/v0.4.5...v0.4.6
