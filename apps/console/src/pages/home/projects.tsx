@@ -150,7 +150,7 @@ const TINTS = [
 ];
 // fnv-1a with a final mix: ids made close together (same time prefix, one
 // differing tail) still spread over every tint instead of landing on one
-function tintOf(id: string): string {
+export function tintOf(id: string): string {
   let h = 0x811c9dc5;
   for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
   h ^= h >>> 16;
@@ -158,7 +158,7 @@ function tintOf(id: string): string {
   h ^= h >>> 13;
   h = Math.imul(h, 0xc2b2ae35) >>> 0;
   h ^= h >>> 16;
-  return TINTS[h % TINTS.length] as string;
+  return TINTS[(h >>> 0) % TINTS.length] as string;
 }
 
 // one project as a card, drawn from /api/me alone so it is complete on the

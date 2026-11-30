@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MeTenant } from "@/api/schemas";
 import { EnrollForm } from "@/pages/home/enroll";
-import { matchProjects, nextStep, ProjectsPage } from "@/pages/home/projects";
+import { matchProjects, nextStep, ProjectsPage, tintOf } from "@/pages/home/projects";
 import * as f from "./fixtures/contract";
 import { byLabel, byRole, click, render, routeFetch, stubFetch, type, waitFor } from "./helpers";
 
@@ -40,6 +40,14 @@ describe("projects home", () => {
 });
 
 describe("projects home cards", () => {
+  it("gives every id a tint, including ids whose hash ends negative", () => {
+    const ids = Array.from(
+      { length: 500 },
+      (_, i) => `01a1f1c7-eba3-7bad-b5aa-${String(i).padStart(12, "0")}`,
+    );
+    for (const id of ids) expect(tintOf(id)).toMatch(/^bg-series-\d\/20 text-series-\d$/);
+  });
+
   it("draws every card from /api/me alone, with no numbers to wait for", async () => {
     const calls = routeFetch(() => ({ status: 200, body: f.meBody }));
     const host = await render(<ProjectsPage />);
