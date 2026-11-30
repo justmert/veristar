@@ -24,7 +24,7 @@
 # MIGRATE_DOCKER_NETWORK (default host, so 127.0.0.1 is this machine).
 set -eu
 
-PG_IMAGE="${MIGRATE_PG_IMAGE:-postgres:18.7-trixie@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc}"
+PG_IMAGE="${MIGRATE_PG_IMAGE:-postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328}"
 NETWORK="${MIGRATE_DOCKER_NETWORK:-host}"
 
 die() {

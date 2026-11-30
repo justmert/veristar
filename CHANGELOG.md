@@ -23,9 +23,13 @@ here, before they take effect, as the processing terms require
 - The sign-in page's left half now shows what Veristar measures: Visited, Called and Settled, each with its daily bars for web, API and on-chain usage, in place of the signed report file.
 - Project cards on the projects page are drawn from the account alone: name, status, role, the next step and the page links. They show on the first paint and no longer wait on each project's 30-day numbers, which stay on the project overview.
 
+### Security
+
+- The postgres-ha image moves to the current `postgres:18.7-trixie` digest and takes the Debian zstd security update, which clears 59 fixable high findings (krb5, zstd, dnspython) that Debian published after 0.4.8.
+
 ### Upgrade notes
 
-- Key-mode release and a rolling deploy as for 0.4.8. No migration, no NATS change; only the console image changes.
+- Key-mode release and a rolling deploy as for 0.4.8. No migration, no NATS change. The console and postgres-ha images change; the rolling deploy restarts each database node in turn and Patroni moves the leader.
 
 ## [0.4.8] - 2026-11-20
 

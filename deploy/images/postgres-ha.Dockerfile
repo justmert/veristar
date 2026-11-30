@@ -13,7 +13,7 @@
 # official image already configures. versions are pinned exactly, and the
 # build fails if installing them moved postgresql itself.
 
-ARG PG_BASE=postgres:18.7-trixie@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc
+ARG PG_BASE=postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
 
 FROM ${PG_BASE}
 
@@ -32,10 +32,11 @@ RUN set -eu; \
       # patroni's etcd3 store needs python-etcd; without it apt satisfies
       # patroni's store dependency with consul and etcd3 is unavailable
       python3-etcd; \
-    # zlib1g from the debian security update: the base image carries a build
-    # with a fixable high finding (trivy 2026-11-13). only-upgrade cannot pull
-    # in postgresql, and the version check below would catch it anyway
-    apt-get install -y --no-install-recommends --only-upgrade zlib1g; \
+    # zlib1g and zstd from the debian security updates: the base image carries
+    # builds with fixable high findings (trivy 2026-11-13 and 2026-11-30).
+    # only-upgrade cannot pull in postgresql, and the version check below
+    # would catch it anyway
+    apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 zstd; \
     apt-get clean; rm -rf /var/lib/apt/lists/*; \
     # gosu serves only the official docker-entrypoint.sh, which this image
     # replaces with patroni; it is built with go 1.24.6 and carries a fixable

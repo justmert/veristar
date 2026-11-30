@@ -45,7 +45,7 @@ Names: `{{ sa_image_registry }}/<name>:{{ sa_image_tag }}`. Upstream images (NAT
 HAProxy, Umami) are pinned by digest in `infra/ansible/vars/pins.yml`.
 
 **PostgreSQL 18.7.** `postgres_version: "18.7"` in `pins.yml`, `PG_BASE`
-`postgres:18.7-trixie@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc`
+`postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328`
 (index digest, resolved 2026-11-13) and `PG_VERSION=18.7` in the Dockerfile. The image built on
 2026-11-13 reports `postgres (PostgreSQL) 18.7 (Debian 18.7-1.pgdg13+2)`, `patroni 4.1.5` and
 `pgBackRest 2.60.0`.
