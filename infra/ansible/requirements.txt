@@ -4,7 +4,7 @@
 # ansible.posix 2.2.2 and community.general 13.5.1, so no galaxy install runs.
 ansible==14.6.0
 ansible-core==2.21.6
-ansible-lint==26.11.0
+ansible-lint==26.11.1
 yamllint==1.38.0
 # new-secrets.py hashes the nats passwords
 bcrypt==5.0.0
