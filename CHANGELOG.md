@@ -16,6 +16,20 @@ here, before they take effect, as the processing terms require
 
 ## [Unreleased]
 
+## [0.4.10] - 2026-11-30
+
+### Changed
+
+- The sign-in page's left half sets only the three words, Visited, Called and Settled, in a new `hero` type size, without the bars.
+
+### Fixed
+
+- About two in five project tiles on the projects page had no colour: the hash that picks a tile's tint could end negative and pick none. Every id now gets one of the five tints.
+
+### Upgrade notes
+
+- Key-mode release and a rolling deploy as for 0.4.9. No migration, no NATS change; only the console image changes.
+
 ## [0.4.9] - 2026-11-30
 
 ### Changed
@@ -1723,7 +1737,8 @@ How to check a file against its release:
   starts tracking on `umami.start()`, the server-issued proof of work, and a
   byte-identical rebuild of every committed release.
 
-[Unreleased]: https://github.com/justmert/veristar/compare/v0.4.9...HEAD
+[Unreleased]: https://github.com/justmert/veristar/compare/v0.4.10...HEAD
+[0.4.10]: https://github.com/justmert/veristar/compare/v0.4.9...v0.4.10
 [0.4.9]: https://github.com/justmert/veristar/compare/v0.4.8...v0.4.9
 [0.4.8]: https://github.com/justmert/veristar/compare/v0.4.7...v0.4.8
 [0.4.7]: https://github.com/justmert/veristar/compare/v0.4.6...v0.4.7

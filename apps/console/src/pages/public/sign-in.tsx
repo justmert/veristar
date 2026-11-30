@@ -170,40 +170,12 @@ export function SignInPage() {
   );
 }
 
-// the left half: the three kinds of usage Veristar measures, each word with
-// its own daily bars, the way the project's video thumbnail draws them. an
-// illustration, so the bars are hidden from assistive technology
-const ROWS: { word: string; label: string; tone: string; bar: string; days: number[] }[] = [
-  {
-    word: "Visited.",
-    label: "Web",
-    tone: "text-fg",
-    bar: "bg-series-1",
-    days: [
-      45, 59, 63, 56, 45, 41, 45, 56, 68, 71, 66, 56, 52, 55, 66, 78, 81, 75, 66, 62, 66, 76, 88,
-      92, 86, 78, 74, 76, 88, 100,
-    ],
-  },
-  {
-    word: "Called.",
-    label: "API",
-    tone: "text-fg-2",
-    bar: "bg-series-3",
-    days: [
-      59, 66, 70, 70, 67, 61, 58, 58, 62, 69, 77, 80, 80, 77, 72, 70, 70, 74, 81, 87, 89, 89, 85,
-      81, 79, 79, 84, 90, 96, 100,
-    ],
-  },
-  {
-    word: "Settled.",
-    label: "On-chain",
-    tone: "text-fg-3",
-    bar: "bg-series-4",
-    days: [
-      90, 100, 96, 85, 83, 92, 98, 94, 83, 83, 92, 96, 92, 81, 83, 92, 96, 88, 79, 85, 94, 94, 85,
-      79, 83, 94, 90, 81, 77, 85,
-    ],
-  },
+// the left half: the three kinds of usage Veristar measures, one word each
+// in falling shades, the way the project's video thumbnail sets them
+const WORDS: { word: string; tone: string }[] = [
+  { word: "Visited.", tone: "text-fg" },
+  { word: "Called.", tone: "text-fg-2" },
+  { word: "Settled.", tone: "text-fg-3" },
 ];
 
 function SignedProof() {
@@ -220,31 +192,13 @@ function SignedProof() {
         <BrandLink />
       </div>
       <div className="relative my-auto flex flex-col gap-8 pt-10 lg:gap-10 lg:pt-0">
-        <div className="flex flex-col gap-3 text-h1 sm:text-display lg:gap-4 2xl:text-grade-lg">
-          {ROWS.map((r) => (
-            <div
-              key={r.word}
-              className="grid grid-cols-[4.3em_minmax(0,1fr)_auto] items-baseline gap-x-4 lg:gap-x-5 max-sm:grid-cols-[4.3em_auto]"
-            >
-              <span className={cn("leading-none font-bold tracking-tighter", r.tone)}>
-                {r.word}
-              </span>
-              <span aria-hidden className="flex h-[0.72em] items-end gap-0.5 max-sm:hidden">
-                {r.days.map((d, i) => (
-                  <span
-                    key={`${r.label}-${i}`}
-                    className={cn("min-w-0 flex-1 rounded-t-bar", r.bar)}
-                    style={{ height: `${d}%` }}
-                  />
-                ))}
-              </span>
-              <span className="flex min-w-[4.75rem] items-center gap-1.5 self-center whitespace-nowrap text-small text-fg-2">
-                <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", r.bar)} />
-                {r.label}
-              </span>
-            </div>
+        <p className="flex flex-col text-display xl:text-hero">
+          {WORDS.map((w) => (
+            <span key={w.word} className={cn("font-bold", w.tone)}>
+              {w.word}
+            </span>
           ))}
-        </div>
+        </p>
         <p className="max-w-120 text-body text-fg-2 lg:text-section lg:leading-7">
           Web, API and on-chain usage of a Stellar project, in one report signed by Veristar and
           verifiable anywhere.

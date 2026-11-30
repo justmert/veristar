@@ -59,6 +59,10 @@
   --vs-text-grade-xl-line: 64px;
   --vs-text-grade-xl-weight: 600;
   --vs-text-grade-xl-tracking: -0.03em;
+  --vs-text-hero: 88px;
+  --vs-text-hero-line: 84px;
+  --vs-text-hero-weight: 700;
+  --vs-text-hero-tracking: -0.05em;
   --vs-radius-bar: 2px;
   --vs-radius-sm: 4px;
   --vs-radius-md: 6px;

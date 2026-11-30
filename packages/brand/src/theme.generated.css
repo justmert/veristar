@@ -123,6 +123,10 @@
   --text-grade-xl--line-height: var(--vs-text-grade-xl-line);
   --text-grade-xl--font-weight: var(--vs-text-grade-xl-weight);
   --text-grade-xl--letter-spacing: var(--vs-text-grade-xl-tracking);
+  --text-hero: var(--vs-text-hero);
+  --text-hero--line-height: var(--vs-text-hero-line);
+  --text-hero--font-weight: var(--vs-text-hero-weight);
+  --text-hero--letter-spacing: var(--vs-text-hero-tracking);
   --radius-bar: var(--vs-radius-bar);
   --radius-sm: var(--vs-radius-sm);
   --radius-md: var(--vs-radius-md);

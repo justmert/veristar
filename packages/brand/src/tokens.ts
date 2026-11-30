@@ -343,6 +343,8 @@ export const type = {
   // the letter inside the large integrity grade rings, set on one line
   "grade-lg": { size: "56px", line: "56px", weight: 600, tracking: "-0.03em" },
   "grade-xl": { size: "64px", line: "64px", weight: 600, tracking: "-0.03em" },
+  // the few large words of a promise, as on the sign-in page, one per line
+  hero: { size: "88px", line: "84px", weight: 700, tracking: "-0.05em" },
 } as const;
 
 // the spacing scale, 4 px base. the console's tailwind spacing is generated
