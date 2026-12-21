@@ -18,7 +18,7 @@ opentelemetry-otlp = { version = "=0.33.1", default-features = false, features =
 opentelemetry-instrumentation-actix-web = { version = "=0.25.0", features = ["metrics"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "signal"] }
+tokio = { version = "=1.54.2", features = ["macros", "rt-multi-thread", "signal"] }
 # docs:end dependencies
 
 [profile.release]
